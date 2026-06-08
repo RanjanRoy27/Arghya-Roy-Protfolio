@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arghya Roy — AI Automation Engineer</title>
+  <meta name="description" content="I build AI automation systems for businesses. Workflow automation, RAG pipelines, AI agents. Based in Bangladesh, working globally.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+  <style>
+    /* ── Design tokens ─────────────────────────────────────────────── */
+    :root {
+      --bg:          #f5f0e8;
+      --bg-card:     #fffcf6;
+      --bg-deep:     #ede6d9;
+      --text:        #1e1a14;
+      --text-2:      #4a4438;
+      --text-3:      #7a7268;
+      --sage:        #6b8264;
+      --sage-dim:    #c8d8c4;
+      --amber:       #b87333;
+      --amber-dim:   #f0d8b8;
+      --border:      #dfd6c8;
+      --shadow:      rgba(30, 22, 10, 0.10);
+      --max:         1120px;
+      --nav-h:       70px;
+      --radius-sm:   8px;
+      --radius-md:   14px;
+      --radius-lg:   22px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "DM Sans", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--text);
+      background: var(--bg);
+      overflow-x: hidden;
+    }
+
+    /* Subtle paper texture overlay */
+    body::before {
+      content: "";
+      position: fixed; inset: 0;
+      pointer-events: none; z-index: 0;
+      background:
+        radial-gradient(ellipse 80% 50% at 90% 5%,  rgba(184,115,51,.13), transparent),
+        radial-gradient(ellipse 60% 40% at 10% 12%, rgba(107,130,100,.15), transparent);
+      opacity: .9;
+    }
+
+    body > * { position: relative; z-index: 1; }
+
+    a { color: inherit; text-decoration: none; }
+
+    .wrap {
+      width: min(100% - 44px, var(--max));
+      margin-inline: auto;
+    }
+
+    /* ── Typography ─────────────────────────────────────────────────── */
+    .display, h1, h2, h3, h4 {
+      font-family: "Syne", Georgia, serif;
+      line-height: 1.08;
+      letter-spacing: -.02em;
+      color: var(--text);
+    }
+    h1 { font-size: clamp(2.8rem, 6.5vw, 5rem); font-weight: 800; }
+    h2 { font-size: clamp(2rem, 3.8vw, 3.1rem); font-weight: 700; }
+    h3 { font-size: 1.3rem; font-weight: 600; }
+    h4 { font-size: 1.05rem; font-weight: 600; }
+
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-size: .75rem; font-weight: 600;
+      letter-spacing: .14em; text-transform: uppercase;
+      color: var(--sage);
+    }
+    .eyebrow::before {
+      content: "";
+      width: 22px; height: 2px;
+      background: var(--sage);
+      flex-shrink: 0;
+    }
+
+    p { color: var(--text-2); }
+    .lead { font-size: 1.1rem; color: var(--text-2); line-height: 1.7; }
+
+    /* ── Buttons ────────────────────────────────────────────────────── */
+    .btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      min-height: 46px; padding: 0 22px;
+      border-radius: 999px;
+      font-family: "Syne", sans-serif; font-size: .9rem; font-weight: 600;
+      cursor: pointer; transition: transform 180ms ease, box-shadow 180ms ease;
+      border: none;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: var(--text);
+      color: var(--bg);
+      box-shadow: 0 8px 20px rgba(30,22,10,.22);
+    }
+    .btn-primary:hover { box-shadow: 0 12px 28px rgba(30,22,10,.30); }
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--sage); }
+    .btn-ghost {
+      background: transparent; color: var(--sage);
+      font-size: .85rem; padding: 0 12px; min-height: 36px;
+      border: 1px solid var(--sage-dim);
+      border-radius: 999px;
+    }
+    .btn-ghost:hover { background: var(--sage-dim); }
+
+    /* ── Cards ──────────────────────────────────────────────────────── */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--sage-dim);
+      box-shadow: 0 20px 48px var(--shadow);
+    }
+    .card-glass {
+      background: rgba(255,252,246,.82);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(107,130,100,.18);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 24px 52px var(--shadow);
+    }
+
+    /* ── Layout helpers ─────────────────────────────────────────────── */
+    section { padding: 100px 0; }
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 52px; align-items: start; }
+    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .mt1 { margin-top: 12px; }
+    .mt2 { margin-top: 20px; }
+    .mt3 { margin-top: 34px; }
+    .mt4 { margin-top: 52px; }
+
+    /* ── Tags / chips ───────────────────────────────────────────────── */
+    .chip {
+      display: inline-flex; align-items: center;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: .78rem; font-weight: 500;
+      background: rgba(107,130,100,.10);
+      color: var(--sage);
+      border: 1px solid rgba(107,130,100,.20);
+    }
+    .chip-amber {
+      background: rgba(184,115,51,.10);
+      color: var(--amber);
+      border-color: rgba(184,115,51,.20);
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    /* ── NAV ────────────────────────────────────────────────────────── */
+    .site-header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      transition: background 200ms ease, border-color 200ms ease, backdrop-filter 200ms ease;
+      border-bottom: 1px solid transparent;
+    }
+    .site-header.scrolled {
+      background: rgba(245,240,232,.9);
+      border-color: var(--border);
+      backdrop-filter: blur(16px);
+    }
+    nav.inner {
+      height: var(--nav-h);
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      font-family: "Syne", serif;
+      font-weight: 800; font-size: 1.08rem;
+      color: var(--text);
+    }
+    .nav-links {
+      display: flex; align-items: center; gap: 28px;
+      font-size: .9rem; color: var(--text-2);
+    }
+    .nav-links a { transition: color 160ms; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-toggle {
+      display: none;
+      width: 40px; height: 40px;
+      border: 1px solid var(--border); border-radius: 8px;
+      background: transparent; color: var(--text); cursor: pointer;
+    }
+    .nav-toggle span,
+    .nav-toggle::before,
+    .nav-toggle::after {
+      content: "";
+      display: block;
+      width: 16px; height: 1.5px;
+      margin: 4px auto;
+      background: currentColor;
+      transition: transform 200ms ease, opacity 200ms ease;
+    }
+    .nav-toggle.open span { opacity: 0; }
+    .nav-toggle.open::before { transform: translateY(5.5px) rotate(45deg); }
+    .nav-toggle.open::after  { transform: translateY(-5.5px) rotate(-45deg); }
+
+    /* ── HERO ───────────────────────────────────────────────────────── */
+    .hero {
+      min-height: 100svh;
+      padding-top: var(--nav-h);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+      padding-bottom: 60px;
+    }
+
+    .hero-left { max-width: 580px; }
+    .hero-left .eyebrow { margin-bottom: 22px; animation: fadeUp 600ms ease both; }
+    .hero-left h1 { animation: fadeUp 600ms 80ms ease both; }
+    .hero-left .lead { margin-top: 22px; max-width: 500px; animation: fadeUp 600ms 160ms ease both; }
+    .hero-actions {
+      display: flex; flex-wrap: wrap; gap: 12px;
+      margin-top: 32px;
+      animation: fadeUp 600ms 240ms ease both;
+    }
+    .hero-rotator-row {
+      display: flex;
+      margin-top: 32px;
+      animation: fadeUp 600ms 310ms ease both;
+    }
+    .typewriter-chip {
+      display: inline-flex; align-items: center; gap: 2px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(255,252,246,.85);
+      border: 1px solid rgba(107,130,100,.22);
+      font-family: "Syne", sans-serif;
+      font-size: .95rem; font-weight: 600;
+      color: var(--text);
+      box-shadow: 0 8px 22px rgba(30,22,10,.09);
+      backdrop-filter: blur(10px);
+      min-width: 0;
+      white-space: nowrap;
+    }
+    .typewriter-text { min-width: 2px; }
+    .typewriter-cursor {
+      display: inline-block;
+      width: 2px; height: 1.1em;
+      background: var(--sage);
+      margin-left: 2px;
+      border-radius: 1px;
+      vertical-align: text-bottom;
+      animation: blink 900ms step-end infinite;
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0; }
+    }
+
+    /* Hero right — proof panel */
+    .hero-right {
+      display: flex; flex-direction: column; gap: 18px;
+      animation: fadeUp 700ms 200ms ease both;
+    }
+    .proof-card {
+      padding: 26px;
+      border-radius: var(--radius-lg);
+      background: rgba(255,252,246,.86);
+      border: 1px solid rgba(107,130,100,.18);
+      box-shadow: 0 18px 44px rgba(30,22,10,.11);
+      backdrop-filter: blur(12px);
+    }
+    .proof-card.float { animation: float 5.5s ease-in-out infinite; }
+    .proof-card.float-slow { animation: float 7s ease-in-out infinite; animation-delay: -2s; }
+    .proof-metrics {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+    }
+    .metric {
+      padding: 20px 16px;
+      text-align: center;
+      border-right: 1px solid var(--border);
+    }
+    .metric:last-child { border-right: none; }
+    .metric-val {
+      font-family: "Syne", serif; font-size: 2rem; font-weight: 800;
+      color: var(--text); line-height: 1;
+    }
+    .metric-lbl {
+      font-size: .78rem; color: var(--text-3); margin-top: 5px;
+    }
+    .stack-row {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      padding: 20px 22px;
+    }
+    .stack-chip {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: .76rem; font-weight: 500;
+      background: var(--bg-deep);
+      color: var(--text-2);
+      border: 1px solid var(--border);
+    }
+    .availability-row {
+      display: flex; align-items: center; gap: 10px;
+      padding: 16px 22px;
+    }
+    .dot {
+      width: 9px; height: 9px; border-radius: 50%;
+      background: #5a9e6a;
+      box-shadow: 0 0 0 3px rgba(90,158,106,.22);
+      animation: pulse 2.4s ease-in-out infinite;
+    }
+    .avail-text { font-size: .87rem; font-weight: 500; color: var(--text-2); }
+
+    /* ── TRUST STRIP ─────────────────────────────────────────────────── */
+    .trust-strip {
+      padding: 24px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .trust-track {
+      display: flex; gap: 48px; align-items: center;
+      animation: scroll-x 20s linear infinite;
+      width: max-content;
+    }
+    .trust-item {
+      display: flex; align-items: center; gap: 10px;
+      white-space: nowrap;
+      font-size: .87rem; font-weight: 500; color: var(--text-3);
+    }
+    .trust-item strong { color: var(--text-2); }
+    .trust-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--sage-dim); flex-shrink: 0; }
+
+    /* ── SERVICES ────────────────────────────────────────────────────── */
+    .service-card {
+      padding: 32px;
+      display: flex; flex-direction: column; gap: 0;
+    }
+    .service-num {
+      font-family: "Syne", serif; font-size: 3rem; font-weight: 800;
+      color: rgba(184,115,51,.22); line-height: 1;
+      margin-bottom: 20px;
+    }
+    .service-tagline {
+      font-style: italic; color: var(--sage);
+      font-size: .95rem; margin-top: 8px;
+    }
+    .service-card p.body { margin-top: 16px; font-size: .95rem; }
+    .service-stack { margin-top: 18px; font-size: .82rem; color: var(--text-3); }
+    .service-outcome {
+      margin-top: 20px;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--amber-dim);
+      color: var(--amber);
+      font-family: "Syne", serif;
+      font-size: .88rem; font-weight: 600;
+    }
+    .service-cta { margin-top: auto; padding-top: 22px; }
+
+    /* ── CASE STUDY ──────────────────────────────────────────────────── */
+    .case-wrapper {
+      padding: 48px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(145deg, rgba(255,252,246,.9), rgba(237,230,217,.98));
+      border: 1px solid var(--border);
+      box-shadow: 0 24px 60px var(--shadow);
+    }
+    .case-points { display: grid; gap: 20px; }
+    .case-point {
+      padding: 22px 24px;
+      border-radius: var(--radius-sm);
+      border-left: 3px solid var(--sage-dim);
+      background: rgba(255,255,255,.6);
+    }
+    .case-point h4 { font-size: 1rem; color: var(--sage); margin-bottom: 6px; }
+    .case-metrics-row {
+      display: flex; flex-wrap: wrap; gap: 14px; margin-top: 26px;
+    }
+    .case-metric {
+      flex: 1; min-width: 100px;
+      padding: 16px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+    .case-metric .val {
+      font-family: "Syne", serif; font-size: 1.6rem; font-weight: 800;
+      color: var(--text);
+    }
+    .case-metric .lbl { font-size: .78rem; color: var(--text-3); margin-top: 3px; }
+
+    /* ── PROCESS ─────────────────────────────────────────────────────── */
+    .process-list { display: grid; gap: 0; margin-top: 42px; }
+    .process-step {
+      display: grid; grid-template-columns: 80px 1fr;
+      gap: 24px; align-items: start;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+    .process-step:last-child { border-bottom: none; }
+    .step-num {
+      font-family: "Syne", serif; font-size: 1.6rem; font-weight: 800;
+      color: var(--amber); opacity: .6;
+    }
+    .step-body h4 { font-size: 1.1rem; margin-bottom: 6px; }
+
+    /* ── PROJECTS ────────────────────────────────────────────────────── */
+    .project-card {
+      padding: 28px;
+      display: flex; flex-direction: column;
+      min-height: 290px;
+    }
+    .project-card .chips { margin-bottom: 18px; }
+    .project-card p { margin-top: 12px; font-size: .95rem; flex: 1; }
+    .project-card .btn-ghost { margin-top: 22px; align-self: flex-start; }
+
+    /* ── CREDENTIALS / ABOUT ─────────────────────────────────────────── */
+    .cred-grid { display: grid; gap: 14px; }
+    .cred-item {
+      padding: 18px 20px;
+      border-radius: var(--radius-sm);
+      border-left: 3px solid var(--sage);
+      background: var(--bg-deep);
+      color: var(--text-2);
+      font-size: .92rem;
+    }
+    .cred-item strong { display: block; color: var(--text); font-weight: 600; margin-bottom: 2px; }
+
+    /* ── FAQ ─────────────────────────────────────────────────────────── */
+    .faq-list { display: grid; gap: 12px; margin-top: 36px; }
+    details {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
+      overflow: hidden;
+    }
+    details[open] { border-color: var(--sage-dim); }
+    summary {
+      padding: 20px 22px;
+      font-weight: 600; font-size: .97rem;
+      cursor: pointer; list-style: none;
+      display: flex; justify-content: space-between; align-items: center;
+      color: var(--text);
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: "+";
+      font-size: 1.3rem; color: var(--sage);
+      transition: transform 200ms ease;
+    }
+    details[open] summary::after { transform: rotate(45deg); }
+    details p { padding: 0 22px 20px; color: var(--text-2); font-size: .95rem; }
+
+    /* ── CONTACT ─────────────────────────────────────────────────────── */
+    .contact-outer {
+      padding: 56px;
+      border-radius: var(--radius-lg);
+      background: var(--text);
+      color: var(--bg);
+    }
+    .contact-outer .eyebrow { color: var(--sage-dim); }
+    .contact-outer .eyebrow::before { background: var(--sage-dim); }
+    .contact-outer h2 { color: var(--bg); }
+    .contact-outer .lead { color: rgba(245,240,232,.7); }
+    .contact-outer p { color: rgba(245,240,232,.7); }
+    .email-link {
+      display: inline-block; margin-top: 22px;
+      font-family: "Syne", serif; font-weight: 700; font-size: 1.15rem;
+      color: var(--amber);
+      border-bottom: 1px solid rgba(184,115,51,.4);
+      transition: border-color 180ms;
+    }
+    .email-link:hover { border-color: var(--amber); }
+    .social-row {
+      display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px;
+    }
+    .social-link {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.14);
+      color: rgba(245,240,232,.75);
+      font-size: .88rem; font-weight: 500;
+      transition: border-color 180ms, color 180ms;
+    }
+    .social-link:hover { border-color: rgba(255,255,255,.4); color: var(--bg); }
+    .booking-box {
+      padding: 36px;
+      border-radius: var(--radius-md);
+      border: 1px dashed rgba(107,130,100,.4);
+      background: rgba(255,255,255,.05);
+      text-align: center;
+      display: grid; place-items: center;
+      gap: 12px;
+    }
+    .booking-box h4 { color: var(--bg); }
+    .booking-box p { font-size: .9rem; color: rgba(245,240,232,.55); }
+
+    /* ── FOOTER ──────────────────────────────────────────────────────── */
+    footer {
+      padding: 28px 0;
+      border-top: 1px solid var(--border);
+      font-size: .88rem; color: var(--text-3);
+    }
+    .footer-inner {
+      display: flex; justify-content: space-between; gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* ── SCROLL REVEAL ───────────────────────────────────────────────── */
+    .reveal {
+      opacity: 0; transform: translateY(24px);
+      transition: opacity 640ms ease, transform 640ms ease;
+    }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+
+    /* ── ANIMATIONS ──────────────────────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-8px); }
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 3px rgba(90,158,106,.22); }
+      50%       { box-shadow: 0 0 0 6px rgba(90,158,106,.08); }
+    }
+    @keyframes scroll-x {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    @keyframes cue {
+      0%, 100% { opacity: .3; transform: translateX(-50%) rotate(45deg) translate(0, 0); }
+      50%       { opacity: .9; transform: translateX(-50%) rotate(45deg) translate(4px, 4px); }
+    }
+
+    .scroll-cue {
+      position: absolute; left: 50%; bottom: 30px;
+      width: 20px; height: 20px;
+      border-right: 1.5px solid var(--text-3);
+      border-bottom: 1.5px solid var(--text-3);
+      transform: translateX(-50%) rotate(45deg);
+      animation: cue 2s ease-in-out infinite;
+    }
+
+    /* ── RESPONSIVE ──────────────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; padding-top: calc(var(--nav-h) + 28px); min-height: auto; padding-bottom: 64px; }
+      .hero-right { display: none; }
+      .split, .grid3, .grid2 { grid-template-columns: 1fr; }
+      .case-wrapper { padding: 28px; }
+      .contact-outer { padding: 32px 28px; }
+      .trust-strip { display: none; }
+      .nav-toggle { display: block; }
+      .nav-links {
+        position: absolute; top: var(--nav-h); left: 14px; right: 14px;
+        display: none; flex-direction: column; align-items: stretch;
+        padding: 18px;
+        background: rgba(245,240,232,.98);
+        border: 1px solid var(--border); border-radius: var(--radius-sm);
+      }
+      .nav-links.open { display: flex; }
+      .nav-links .btn { width: 100%; justify-content: center; }
+      section { padding: 68px 0; }
+    }
+    @media (max-width: 540px) {
+      h1 { font-size: 2.4rem; }
+      h2 { font-size: 1.8rem; }
+      .btn { width: 100%; justify-content: center; }
+      .hero-actions { flex-direction: column; }
+      .proof-metrics { grid-template-columns: 1fr; }
+      .contact-outer { padding: 28px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAV ─────────────────────────────────── -->
+  <header class="site-header" id="site-header">
+    <nav class="inner wrap" aria-label="Primary navigation">
+      <a class="brand" href="#top">Arghya Roy <span style="color:var(--sage);font-weight:500;opacity:.75;">| AI Solutions</span></a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span>
+      </button>
+      <div class="nav-links" id="nav-links">
+        <a href="#services">Services</a>
+        <a href="#case-study">Case Study</a>
+        <a href="#process">Process</a>
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+        <a class="btn btn-primary" href="#contact" style="min-height:38px;padding:0 18px;font-size:.85rem;">Book a Call</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- ── HERO ─────────────────────────────────── -->
+    <section class="hero wrap" style="position:relative;">
+      <!-- Left -->
+      <div class="hero-left">
+        <p class="eyebrow">AI Automation Engineer · Bangladesh → Global</p>
+        <h1>I replace manual chaos with working AI systems.</h1>
+        <p class="lead mt2">Workflow automation · RAG pipelines · AI agents — built for real business outcomes, not demos.</p>
+
+        <!-- Typewriter chip -->
+        <div class="hero-rotator-row" aria-live="polite" aria-label="Core service area">
+          <span class="typewriter-chip">
+            <span class="typewriter-text" id="tw-text"></span><span class="typewriter-cursor" aria-hidden="true"></span>
+          </span>
+        </div>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact">Book Discovery Call</a>
+          <a class="btn btn-outline" href="#case-study">View Case Study</a>
+        </div>
+      </div>
+
+      <!-- Right — proof panel -->
+      <div class="hero-right">
+        <!-- Metrics card -->
+        <div class="proof-card float">
+          <div style="padding:16px 22px 0;display:flex;align-items:center;justify-content:space-between;">
+            <span style="font-family:'Syne',serif;font-size:.82rem;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:.1em;">By the numbers</span>
+          </div>
+          <div class="proof-metrics">
+            <div class="metric">
+              <div class="metric-val">22</div>
+              <div class="metric-lbl">Node n8n automation live</div>
+            </div>
+            <div class="metric">
+              <div class="metric-val">3+</div>
+              <div class="metric-lbl">Production pipelines shipped</div>
+            </div>
+            <div class="metric">
+              <div class="metric-val">NIT</div>
+              <div class="metric-lbl">CSE, NIT Calicut</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stack card -->
+        <div class="proof-card float-slow" style="padding:18px 22px;">
+          <p style="font-size:.78rem;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:14px;">Stack</p>
+          <div class="chips">
+            <span class="chip">n8n</span>
+            <span class="chip">Python</span>
+            <span class="chip">LangChain</span>
+            <span class="chip">Claude API</span>
+            <span class="chip">FastAPI</span>
+            <span class="chip">FAISS</span>
+            <span class="chip">Chroma</span>
+            <span class="chip">REST APIs</span>
+          </div>
+        </div>
+
+        <!-- Availability card -->
+        <div class="proof-card" style="padding:16px 22px;">
+          <div class="availability-row" style="padding:0;">
+            <span class="dot"></span>
+            <span class="avail-text">Available for new projects — 2026</span>
+          </div>
+        </div>
+      </div>
+
+      <span class="scroll-cue" aria-hidden="true"></span>
+    </section>
+
+    <!-- ── TRUST STRIP ────────────────────────── -->
+    <div class="trust-strip">
+      <div class="trust-track">
+        <!-- doubled for seamless loop -->
+        <span class="trust-item"><span class="trust-dot"></span><strong>B.Tech CSE</strong> NIT Calicut, India</span>
+        <span class="trust-item"><span class="trust-dot"></span><strong>Anthropic Certified</strong> Claude 101 · Claude Code in Action · AI Fluency</span>
+        <span class="trust-item"><span class="trust-dot"></span><strong>SII Merit Scholar</strong> Government of India</span>
+        <span class="trust-item"><span class="trust-dot"></span><strong>President's Scout Award</strong> Bangladesh</span>
+        <span class="trust-item"><span class="trust-dot"></span><strong>n8n Automation</strong> 22-node live system shipped</span>
+        <span class="trust-item"><span class="trust-dot"></span><strong>RAG Systems</strong> Production-grade FAISS + LangChain</span>
+        <!-- duplicate -->
+        <span class="trust-item"><span class="trust-dot"></span><strong>B.Tech CSE</strong> NIT Calicut, India</span>
+        <span class="trust-item"><span class="trust-dot"></span><strong>Anthropic Certified</strong> Claude 101 · Claude Code in Action · AI Fluency</span>
+        <span class="trust-item"><span class="trust-dot"></span><strong>SII Merit Scholar</strong> Government of India</span>
+        <span class="trust-item"><span class="trust-dot"></span><strong>President's Scout Award</strong> Bangladesh</span>
+        <span class="trust-item"><span class="trust-dot"></span><strong>n8n Automation</strong> 22-node live system shipped</span>
+        <span class="trust-item"><span class="trust-dot"></span><strong>RAG Systems</strong> Production-grade FAISS + LangChain</span>
+      </div>
+    </div>
+
+    <!-- ── WHO I HELP ──────────────────────────── -->
+    <section id="who-i-help" class="reveal">
+      <div class="wrap split">
+        <div>
+          <p class="eyebrow">Who I Help</p>
+          <h2 class="mt2">Businesses buried under repetitive manual work.</h2>
+          <p class="lead mt2">I work with accounting firms, ops-heavy SMBs, agencies, and founder-led teams with workflows that cost real hours every week.</p>
+        </div>
+        <div class="grid2">
+          <div class="card" style="padding:20px 22px;">
+            <h4 class="mt1">Manual Reporting</h4>
+            <p class="mt1" style="font-size:.92rem;">Reports assembled by hand from spreadsheets, inboxes, and disconnected tools.</p>
+          </div>
+          <div class="card" style="padding:20px 22px;">
+            <h4 class="mt1">Document Processing</h4>
+            <p class="mt1" style="font-size:.92rem;">Invoices, forms, SOPs, and client files that slow down daily operations.</p>
+          </div>
+          <div class="card" style="padding:20px 22px;">
+            <h4 class="mt1">Knowledge Retrieval</h4>
+            <p class="mt1" style="font-size:.92rem;">Important answers spread across files, folders, and team memory.</p>
+          </div>
+          <div class="card" style="padding:20px 22px;">
+            <h4 class="mt1">Admin Workflows</h4>
+            <p class="mt1" style="font-size:.92rem;">Onboarding, routing, updates, and repetitive tasks that should run themselves.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SERVICES ───────────────────────────── -->
+    <section id="services" class="reveal">
+      <div class="wrap">
+        <p class="eyebrow">What I Build</p>
+        <h2 class="mt2">Three ways I eliminate your manual work.</h2>
+        <div class="grid3 mt3">
+
+          <article class="card service-card">
+            <span class="service-num">01</span>
+            <h3>AI Workflow Automation</h3>
+            <p class="service-tagline">Stop doing manually what a system can do.</p>
+            <p class="body">I map repetitive processes and replace them with n8n pipelines: data entry, report generation, client onboarding, document routing — all running without you.</p>
+            <p class="service-stack">Stack: n8n · Python · REST APIs · AI agents</p>
+            <div class="service-outcome">→ What took hours runs in minutes.</div>
+            <div class="service-cta">
+              <a class="btn btn-ghost" href="#contact">Get started →</a>
+            </div>
+          </article>
+
+          <article class="card service-card">
+            <span class="service-num">02</span>
+            <h3>RAG Knowledge Systems</h3>
+            <p class="service-tagline">Your documents, turned into an AI assistant.</p>
+            <p class="body">I build RAG pipelines so your team can query SOPs, policies, and client data in plain English — without digging through files or asking colleagues.</p>
+            <p class="service-stack">Stack: LangChain · FAISS/Chroma · Claude API · FastAPI</p>
+            <div class="service-outcome">→ Ask your data instead of searching for it.</div>
+            <div class="service-cta">
+              <a class="btn btn-ghost" href="#contact">Get started →</a>
+            </div>
+          </article>
+
+          <article class="card service-card">
+            <span class="service-num">03</span>
+            <h3>AI Integration Audit</h3>
+            <p class="service-tagline">Know exactly what to automate first.</p>
+            <p class="body">I audit your workflows, score automation opportunities by ROI and effort, and deliver a prioritized build roadmap — so you invest in the highest-leverage fix.</p>
+            <p class="service-stack">Stack: Process mapping · n8n · LLM tooling</p>
+            <div class="service-outcome">→ A clear roadmap in days, not weeks.</div>
+            <div class="service-cta">
+              <a class="btn btn-ghost" href="#contact">Get started →</a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ── CASE STUDY ──────────────────────────── -->
+    <section id="case-study" class="reveal">
+      <div class="wrap">
+        <p class="eyebrow">Featured Case Study</p>
+        <div class="case-wrapper mt3">
+          <div class="split" style="align-items:start;gap:44px;">
+            <div>
+              <h2 style="font-size:clamp(1.7rem,3vw,2.4rem);">Abroad Chain Automation</h2>
+              <p class="lead mt2">A 22-node n8n automation system for a study-abroad consultancy, eliminating manual effort in daily content operations.</p>
+              <div class="case-metrics-row">
+                <div class="case-metric"><div class="val">22</div><div class="lbl">n8n nodes</div></div>
+                <div class="case-metric"><div class="val">100%</div><div class="lbl">Hands-free content</div></div>
+                <div class="case-metric"><div class="val">Daily</div><div class="lbl">Publish cadence</div></div>
+              </div>
+              <div class="chips mt3">
+                <span class="chip">n8n</span>
+                <span class="chip">Automation</span>
+                <span class="chip-amber">Live Case Study</span>
+              </div>
+              <a class="btn btn-outline mt3" href="https://github.com/RanjanRoy27/aboard_chain_n8n_casestudies" target="_blank" rel="noopener" style="display:inline-flex;">View on GitHub →</a>
+            </div>
+            <div class="case-points">
+              <div class="case-point">
+                <h4>Problem</h4>
+                <p style="font-size:.95rem;">Content generation and publishing required continuous manual effort across multiple disconnected steps — every single day.</p>
+              </div>
+              <div class="case-point">
+                <h4>Solution</h4>
+                <p style="font-size:.95rem;">Designed an end-to-end n8n workflow for AI content generation, multi-channel scheduling, and automatic distribution with zero manual intervention.</p>
+              </div>
+              <div class="case-point">
+                <h4>Result</h4>
+                <p style="font-size:.95rem;">A fully repeatable content pipeline that runs daily with minimal human input, documented for handover and iteration.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── PROCESS ────────────────────────────── -->
+    <section id="process" class="reveal">
+      <div class="wrap">
+        <p class="eyebrow">Process</p>
+        <h2 class="mt2">From messy workflow to working system.</h2>
+        <div class="process-list">
+          <div class="process-step">
+            <span class="step-num">01</span>
+            <div class="step-body">
+              <h4>Discovery</h4>
+              <p>We identify the workflow that costs the most time, money, or attention — before touching any tools.</p>
+            </div>
+          </div>
+          <div class="process-step">
+            <span class="step-num">02</span>
+            <div class="step-body">
+              <h4>Audit</h4>
+              <p>I map the current process and score automation opportunities by impact and effort. You see the gap clearly.</p>
+            </div>
+          </div>
+          <div class="process-step">
+            <span class="step-num">03</span>
+            <div class="step-body">
+              <h4>Design</h4>
+              <p>You receive a clear workflow architecture and decision before anything is built. No surprise builds.</p>
+            </div>
+          </div>
+          <div class="process-step">
+            <span class="step-num">04</span>
+            <div class="step-body">
+              <h4>Build</h4>
+              <p>I develop, test, and document the system so it fits your actual tools, team, and edge cases.</p>
+            </div>
+          </div>
+          <div class="process-step">
+            <span class="step-num">05</span>
+            <div class="step-body">
+              <h4>Deploy &amp; Support</h4>
+              <p>The system launches with handover documentation, monitoring guidance, and iterative support.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── PROJECTS ───────────────────────────── -->
+    <section id="projects" class="reveal">
+      <div class="wrap">
+        <p class="eyebrow">Projects</p>
+        <h2 class="mt2">Systems I have built. Code on GitHub.</h2>
+        <div class="grid3 mt3">
+
+          <article class="card project-card">
+            <div class="chips">
+              <span class="chip">n8n</span>
+              <span class="chip">Automation</span>
+              <span class="chip-amber">Case Study</span>
+            </div>
+            <h4>AI Content Pipeline — Abroad Chain</h4>
+            <p>22-node n8n automation for daily AI content generation, scheduling, and multi-channel distribution.</p>
+            <a class="btn btn-ghost" href="https://github.com/RanjanRoy27/aboard_chain_n8n_casestudies" target="_blank" rel="noopener">GitHub →</a>
+          </article>
+
+          <article class="card project-card">
+            <div class="chips">
+              <span class="chip">RAG</span>
+              <span class="chip">LangChain</span>
+              <span class="chip">FastAPI</span>
+            </div>
+            <h4>Modular Hybrid RAG Pipeline</h4>
+            <p>Production-grade domain Q&amp;A system with vector search, embedding layers, and REST endpoints.</p>
+            <a class="btn btn-ghost" href="https://github.com/RanjanRoy27/-Modular-Hybrid-RAG--Retrieval-Augmented-Generation-" target="_blank" rel="noopener">GitHub →</a>
+          </article>
+
+          <article class="card project-card">
+            <div class="chips">
+              <span class="chip">BERT</span>
+              <span class="chip">NLP</span>
+              <span class="chip">ML Research</span>
+            </div>
+            <h4>Generative Travel Recommendation</h4>
+            <p>BERT-based sequential recommendation engine from NIT Calicut with automated POI preference extraction.</p>
+            <a class="btn btn-ghost" href="https://github.com/RanjanRoy27/projectGenerativeRec" target="_blank" rel="noopener">GitHub →</a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ── ABOUT ──────────────────────────────── -->
+    <section id="about" class="reveal">
+      <div class="wrap split">
+        <div>
+          <p class="eyebrow">About</p>
+          <h2 class="mt2">Sharp on the tech. Focused on your outcome.</h2>
+          <p class="lead mt2">I am Arghya — a CS engineer from NIT Calicut building AI automation systems that replace manual work with workflows you can see, measure, and rely on.</p>
+          <p class="mt2">Based in Bangladesh, working globally. I combine engineering depth with a bias for real-world delivery over demo-quality projects.</p>
+        </div>
+        <div>
+          <p class="eyebrow" style="margin-bottom:18px;">Credentials</p>
+          <div class="cred-grid">
+            <div class="cred-item"><strong>B.Tech CSE</strong> NIT Calicut, India</div>
+            <div class="cred-item"><strong>Anthropic Certified</strong> Claude 101 · Claude Code in Action · AI Fluency</div>
+            <div class="cred-item"><strong>SII Merit Scholar</strong> Government of India</div>
+            <div class="cred-item"><strong>President's Scout Award</strong> Bangladesh</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── FAQ ───────────────────────────────── -->
+    <section id="faq" class="reveal">
+      <div class="wrap">
+        <p class="eyebrow">FAQ</p>
+        <h2 class="mt2">Plain answers before we talk.</h2>
+        <div class="faq-list">
+          <details>
+            <summary>Do I actually need AI?</summary>
+            <p>Not always. Sometimes automation alone solves the problem. The audit starts by finding the simplest reliable fix, not the most impressive-sounding one.</p>
+          </details>
+          <details>
+            <summary>Can you work with small businesses?</summary>
+            <p>Yes. The best fit is an owner-operated or ops-heavy business with repetitive workflows that already cost real time every week.</p>
+          </details>
+          <details>
+            <summary>Do you build custom solutions?</summary>
+            <p>Yes. I design around your tools, documents, team workflow, and business outcome — not a generic template that kind of fits.</p>
+          </details>
+          <details>
+            <summary>How long does implementation take?</summary>
+            <p>Small automations can move quickly. Larger RAG or multi-tool agent systems need more design and testing time. We scope it clearly before committing.</p>
+          </details>
+          <details>
+            <summary>What happens on the discovery call?</summary>
+            <p>We review the workflow, estimate the cost of the bottleneck, and decide whether automation is the right path. 20 minutes, no pitch.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── CONTACT ────────────────────────────── -->
+    <section id="contact" class="reveal">
+      <div class="wrap">
+        <div class="contact-outer">
+          <div class="split" style="align-items:center;gap:48px;">
+            <div>
+              <p class="eyebrow">Book a Call</p>
+              <h2 class="mt2">Ready to stop doing this manually?</h2>
+              <p class="lead mt2">20 minutes. No pitch. Just a real conversation about what is slowing you down and whether a system can fix it.</p>
+              <a class="email-link" href="mailto:arghyaroy1999@gmail.com">arghyaroy1999@gmail.com</a>
+              <div class="social-row">
+                <a class="social-link" href="https://github.com/RanjanRoy27" target="_blank" rel="noopener">GitHub</a>
+                <a class="social-link" href="https://www.linkedin.com/in/arghya-ranjan-roy-309bb5266" target="_blank" rel="noopener">LinkedIn</a>
+                <a class="social-link" href="https://x.com/RoyArghya27" target="_blank" rel="noopener">X / Twitter</a>
+              </div>
+            </div>
+            <div class="booking-box">
+              <p style="font-size:2.2rem;">📅</p>
+              <h4>Booking link coming soon.</h4>
+              <p>Until then, email with the workflow you want to automate and I'll reply with next steps.</p>
+              <a class="btn btn-outline" href="mailto:arghyaroy1999@gmail.com" style="margin-top:8px;border-color:rgba(255,255,255,.2);color:rgba(245,240,232,.8);">Email me →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>Arghya Ranjan Roy — AI Automation Engineer</span>
+      <span>Built with intention. © 2026</span>
+    </div>
+  </footer>
+
+  <script>
+    // ── Nav scroll state ──
+    const header = document.getElementById("site-header");
+    const navToggle = document.getElementById("nav-toggle");
+    const navLinks = document.getElementById("nav-links");
+
+    window.addEventListener("scroll", () => {
+      header.classList.toggle("scrolled", window.scrollY > 20);
+    }, { passive: true });
+
+    navToggle.addEventListener("click", () => {
+      const open = navLinks.classList.toggle("open");
+      navToggle.classList.toggle("open", open);
+      navToggle.setAttribute("aria-expanded", String(open));
+    });
+
+    navLinks.querySelectorAll("a").forEach(a => {
+      a.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        navToggle.classList.remove("open");
+        navToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    // ── Typewriter ──
+    const words = ["AI Workflow Automation", "RAG Knowledge Systems", "AI Integration Audit", "Custom AI Agents"];
+    const el = document.getElementById("tw-text");
+    let wi = 0, ci = 0, deleting = false;
+
+    const TYPE_SPEED   = 72;
+    const DELETE_SPEED = 38;
+    const HOLD_MS      = 1800;
+    const PAUSE_MS     = 320;
+
+    function typeStep() {
+      const word = words[wi];
+      if (!deleting) {
+        el.textContent = word.slice(0, ++ci);
+        if (ci === word.length) {
+          deleting = true;
+          setTimeout(typeStep, HOLD_MS);
+          return;
+        }
+        setTimeout(typeStep, TYPE_SPEED);
+      } else {
+        el.textContent = word.slice(0, --ci);
+        if (ci === 0) {
+          deleting = false;
+          wi = (wi + 1) % words.length;
+          setTimeout(typeStep, PAUSE_MS);
+          return;
+        }
+        setTimeout(typeStep, DELETE_SPEED);
+      }
+    }
+
+    setTimeout(typeStep, 900);
+
+    // ── Scroll reveal ──
+    const ro = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add("in");
+          ro.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".reveal").forEach(el => ro.observe(el));
+  </script>
+</body>
+</html>
